@@ -59,10 +59,11 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://formbricks:${POSTGRES_PASSWORD:-formbricks_dev}@postgres:5432/hub?sslmode=disable
-    entrypoint: ["/bin/sh", "-c"]
-    command: >
-      /usr/local/bin/goose -dir /app/migrations postgres "$$DATABASE_URL" up &&
-      /usr/local/bin/river migrate-up --database-url "$$DATABASE_URL"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        /usr/local/bin/goose -dir /app/migrations postgres "$$DATABASE_URL" up
+        /usr/local/bin/river migrate-up --database-url "$$DATABASE_URL"
     networks:
       - formbricks_hub
 
